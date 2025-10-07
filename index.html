@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TU GUARDIANA</title>
+    <style>
+        /* ESTILOS BASE Y DISEÑO: NEGRO, DORADO, MORADO */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #000000 0%, #1f003a 100%); /* Negro a Morado Oscuro */
+            color: white; /* Letras Blancas (cuerpo) */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            padding-top: 100px; 
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* FONDOS CÓSMICOS (Si tienes las imágenes) */
+        .cosmic-background-1 {
+            position: absolute;
+            top: 150px; 
+            left: 0;
+            width: 100%;
+            height: 400px;
+            background-image: url('https://i.imgur.com/your-cosmic-image-1.png'); /* Reemplaza con tu imagen cósmica */
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1; 
+            z-index: 1;
+            animation: cosmicMovement 30s infinite alternate linear;
+        }
+        .cosmic-background-2 {
+            position: absolute;
+            bottom: 0px;
+            right: 0;
+            width: 100%;
+            height: 500px;
+            background-image: url('https://i.imgur.com/your-cosmic-image-2.png'); /* Reemplaza con tu imagen cósmica */
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1; 
+            z-index: 1;
+            animation: cosmicMovement 40s infinite alternate reverse linear;
+        }
+
+        @keyframes cosmicMovement {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(5%, 5%); }
+        }
+
+        /* ANIMACIÓN MÍSTICA */
+        @keyframes shimmer {
+            0% { filter: brightness(1); }
+            50% { filter: brightness(1.5) drop-shadow(0 0 5px #ffcc00); } /* Dorado */
+            100% { filter: brightness(1); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* CABECERA (Contiene el Navbar y el Título) */
+        .header-container {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+        }
+        .header {
+            text-align: center;
+            padding: 10px 0;
+            background-color: #2b003b; 
+            color: #ffcc00; /* Dorado */
+            font-size: 1.5em;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.7); 
+            animation: shimmer 5s infinite ease-in-out; /* Animación de brillo */
+        }
+
+        /* BARRA DE NAVEGACIÓN (Arriba, debajo del título) */
+        .navbar {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            background-color: #4a007a; 
+            padding: 5px 0;
+        }
+        .navbar-item {
+            text-align: center;
+            color: #fff;
+            cursor: pointer;
+            padding: 10px 10px;
+            font-size: 1em;
+            transition: color 0.3s;
+            z-index: 2; 
+        }
+        .navbar-item.active {
+            color: #ffcc00; 
+            border-bottom: 2px solid #ffcc00;
+        }
+
+
+        /* CONTENIDO */
+        .content {
+            padding: 20px; 
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            position: relative; 
+            z-index: 2;
+        }
+        .content.active {
+            display: block;
+        }
+
+        h2 {
+            color: #ffcc00; 
+            border-bottom: 2px solid #4a007a;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 1.6em;
+            text-align: left;
+        }
+        
+        /* ESTILO ARCANA */
+        .arcana-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 2px solid #ffcc00;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(255, 204, 0, 0.4);
+        }
+        .arcana-box h3 {
+             color: #ffcc00;
+             font-size: 1.8em;
+             margin-top: 0;
+             text-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+             animation: shimmer 5s infinite ease-in-out; 
+        }
+        .arcana-placeholder {
+            font-size: 3em;
+            color: #fff;
+            margin: 10px 0;
+            animation: pulse 3s infinite alternate; 
+        }
+
+
+        /* ESTILOS DE CAJAS Y BOTONES */
+        .service-box {
+            background-color: rgba(255, 255, 255, 0.05); 
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #ffcc00; 
+            text-align: left;
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.1);
+        }
+        .service-box h3 {
+            color: #fff;
+            margin-top: 0;
+            font-size: 1.2em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #6a00a4;
+            padding-bottom: 5px;
+        }
+        .price {
+            font-size: 1.2em;
+            color: #ffcc00; 
+            font-weight: bold;
+        }
+        .category-title {
+            color: #ffcc00; 
+            font-size: 1.4em;
+            margin: 30px 0 15px 0;
+            border-bottom: 1px solid #ffcc00;
+            padding-bottom: 5px;
+            text-align: left;
+        }
+        
+        /* BOTONES DE ACCIÓN (PAGO/WHATSAPP) */
+        .action-link {
+            display: block;
+            padding: 12px;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 1em;
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+            margin-bottom: 5px;
+        }
+        .action-link.paypal {
+            background: linear-gradient(45deg, #ffcc00, #d19a00); /* Dorado a Dorado Oscuro */
+            color: #2b003b; /* Texto Morado Oscuro */
+        }
+        .action-link.whatsapp {
+            background-color: #25d366; 
+            color: white;
+        }
+
+        /* ESTILO PARA EL FORMULARIO DE SUSCRIPCIÓN */
+        .subscription-input {
+            width: 90%; 
+            padding: 10px; 
+            margin-bottom: 10px; 
+            border: 1px solid #ffcc00; 
+            background: rgba(0,0,0,0.3); 
+            color: white; 
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        /* BURBUJA DE CHAT FLOTANTE */
+        .floating-chat-bubble {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: #ff66cc; /* Rosa */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            z-index: 100;
+            cursor: pointer;
+            animation: pulse 2s infinite alternate; 
+        }
+        .floating-chat-bubble img {
+            width: 40px; 
+            height: 40px;
+            border-radius: 50%; 
+            object-fit: cover; 
+        }
+        .chat-popup {
+            display: none; 
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background-color: #4a007a; 
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+            z-index: 99;
+            width: 250px;
+            animation: fadeIn 0.3s ease-out;
+        }
+        .chat-popup p {
+            margin: 0 0 10px 0;
+            color: white;
+            font-size: 0.9em;
+        }
+        .chat-popup .action-link {
+            padding: 8px;
+            font-size: 0.9em;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="cosmic-background-1"></div>
+    <div class="cosmic-background-2"></div>
+
+    <div class="header-container">
+        <div class="header">
+            TU GUARDIANA
+        </div>
+        <div class="navbar">
+            <div class="navbar-item active" onclick="mostrarSeccion('inicio')">
+                ✨ INICIO
+            </div>
+            <div class="navbar-item" onclick="mostrarSeccion('servicios')">
+                💵 SERVICIOS
+            </div>
+            <div class="navbar-item" onclick="mostrarSeccion('contacto')">
+                💬 CONTACTO
+            </div>
+        </div>
+    </div>
+
+
+    <div id="inicio" class="content active">
+        
+        <div class="arcana-box" style="border-color: #ffcc00;">
+            <h3>CALENDARIO LUNAR 2025 🗓️</h3>
+            <p style="font-size: 1.5em; color: #ffcc00;">**Octubre 2025**</p>
+            <p>**Fase actual:** 🌕 Luna Llena</p>
+            <ul style="list-style: none; padding: 0; text-align: left; max-width: 300px; margin: 10px auto; font-size: 0.9em; color: #fff;">
+                <li>🌑 Luna Nueva: 1 Octubre</li>
+                <li>🌓 Cuarto Creciente: 8 Octubre</li>
+                <li>🌕 Luna Llena: 15 Octubre</li>
+                <li>🌗 Cuarto Menguante: 22 Octubre</li>
+            </ul>
+        </div>
+
+
+        <div class="category-title" style="margin-top:0;">🌟 HORÓSCOPO DEL DÍA (MURO DE PAGO)</div>
+        <p style="text-align: center; font-size: 0.9em; color: #ccc; margin-bottom: 20px;">Selecciona tu signo y lee el comienzo. Para la predicción completa, suscríbete por **solo 1€ al mes**.</p>
+
+        <div id="horoscope-subscription-form" class="service-box" style="display:none; border-color: #ffcc00; text-align:center;">
+            <h4 style="color:#fff; margin-bottom: 10px;">¡Accede a tu Horóscopo Completo!</h4>
+            <p style="font-size: 0.9em; color: #ccc; margin-bottom: 15px;">**Paso 1:** Introduce tu email. **Paso 2:** Realiza el pago de 1€.</p>
+            <input type="email" placeholder="Tu correo electrónico aquí" class="subscription-input">
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal" style="margin-top: 5px;">
+                PAGAR 1€/MES Y ACTIVAR PREDICCIÓN
+            </a>
+            <p style="font-size: 0.8em; margin-top: 10px; color:#ffcc00;">*El correo electrónico se utilizará para enviarte la predicción diaria tras la confirmación de pago.</p>
+        </div>
+
+        <script>
+            // Función para mostrar el formulario de suscripción
+            function showHoroscopePaywall() {
+                document.getElementById('horoscope-subscription-form').style.display = 'block';
+                document.getElementById('horoscope-subscription-form').scrollIntoView({ behavior: 'smooth' });
+            }
+        </script>
+
+
+        <div class="service-box" onclick="showHoroscopePaywall()">
+            <h3>♈ ARIES - Energía de Fuego <span class="price">1€/mes</span></h3>
+            <p style="font-size: 0.9em;">**Canalización:** Hoy, la energía de Aries te empuja a tomar la iniciativa. Sientes la necesidad de liberarte de viejas ataduras y el universo te respalda. Confía en tu primer instinto, especialmente en lo laboral, pero ten cuidado con la impaciencia que podría llevarte a... **[...sigue leyendo]**</p>
+        </div>
+        <div class="service-box" onclick="showHoroscopePaywall()">
+            <h3>♉ TAURO - La Estabilidad <span class="price">1€/mes</span></h3>
+            <p style="font-size: 0.9em;">**Canalización:** Tu zona de confort te llama, Tauro, pero el universo te pide expandir tus horizontes financieros. Una oportunidad inesperada se presenta, vinculada a una persona del pasado. La clave es ser receptivo, aunque tu terquedad natural te haga resistirte a... **[...sigue leyendo]**</p>
+        </div>
+        <div class="service-box" onclick="showHoroscopePaywall()">
+            <h3>♊ GÉMINIS - El Mensajero <span class="price">1€/mes</span></h3>
+            <p style="font-size: 0.9em;">**Canalización:** La comunicación es tu superpoder hoy. Las palabras tienen un peso energético enorme. Si tienes que firmar algo o tener una conversación importante, hazlo ahora. Sin embargo, no te disperses en demasiados frentes, o la indecisión podría sabotear... **[...sigue leyendo]**</p>
+        </div>
+        <div class="service-box" onclick="showHoroscopePaywall()">
+            <h3>♋ CÁNCER - El Corazón <span class="price">1€/mes</span></h3>
+            <p style="font-size: 0.9em;">**Canalización:** Las emociones están a flor de piel. Es un día para centrarte en el hogar, la familia y tu bienestar emocional. Un tema pendiente con un ser querido necesita ser resuelto. No evites el conflicto, pero aborda la situación desde la empatía o podrías provocar... **[...sigue leyendo]**</p>
+        </div>
+        
+        <p style="text-align:center; margin-top: 10px; color: #ffcc00;">*Y así el resto de los signos (Leo a Piscis)...</p>
+    </div>
+
+    <div id="servicios" class="content">
+        <h2>💵 Catálogo de Servicios y Precios</h2>
+
+        <p class="category-title">📅 PREDICCIÓN PERSONALIZADA</p>
+        <div class="service-box" style="border-left: 5px solid #ffcc00;">
+            <h3>Suscripción: Semanal <span class="price">3.29€</span></h3>
+            <p style="font-size: 0.9em;">Recordatorios semanales, tu horóscopo expandido y extractos de tu carta astral.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 3.29€/SEMANA</a>
+        </div>
+        <div class="service-box" style="border-left: 5px solid #ffcc00;">
+            <h3>Suscripción: Anual <span class="price">1.42€</span></h3>
+            <p style="font-size: 0.9em;">Recordatorios y predicciones anuales (precio especial).</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 1.42€/AÑO</a>
+        </div>
+        <div class="service-box" style="border-left: 5px solid #ffcc00;">
+            <h3>Suscripción: Por Vida <span class="price">32.99€</span></h3>
+            <p style="font-size: 0.9em;">Acceso de por vida a todas las predicciones y recordatorios.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 32.99€/POR VIDA</a>
+        </div>
+        
+        <p class="category-title">✨ INVIERTE EN TI - OFERTAS</p>
+        <div class="service-box" style="border-left: 5px solid #ffcc00;">
+            <h3>OFERTA: Limpieza y Afirmaciones (1 Mes) <span class="price">42€</span></h3>
+            <p style="font-size: 0.9em;">Incluye: 1 Ritual de Limpieza Espiritual **(Valorado en 25€)** + Suscripción de 1 mes a Afirmaciones Diarias.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 42€ (OFERTA)</a>
+        </div>
+        <div class="service-box" style="border-left: 5px solid #ffcc00;">
+            <h3>Suscripción: Afirmaciones Diarias (1 Mes) <span class="price">15.99€</span></h3>
+            <p style="font-size: 0.9em;">Recibe tu afirmación diaria canalizada directamente. **(Precio Estándar 31.98€)**</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 15.99€ (Ahorra 50%)</a>
+        </div>
+
+        <p class="category-title">SUSCRIPCIONES ALMA GEMELA</p>
+        <div class="service-box" style="border-left: 5px solid #ffcc00;">
+            <h3>Suscripción Alma Gemela (DIARIA) <span class="price">3.00€</span></h3>
+            <p style="font-size: 0.9em;">Recibe 1 mensaje diario sobre la energía de tu alma gemela.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">1. PAGO DIARIO (3.00€)</a>
+            <a href="https://wa.me/34666636723?text=Hola%20Hera%2C%20me%20he%20suscrito%20a%201%20mensaje%20diario%20de%20mi%20alma%20gemela.%20Adjunto%20comprobante." target="_blank" class="action-link whatsapp">2. CONFIRMAR SUSCRIPCIÓN WHATSAPP</a>
+        </div>
+        <div class="service-box" style="border-left: 5px solid #ffcc00;">
+            <h3>Suscripción Alma Gemela (SEMANAL) <span class="price">5.00€</span></h3>
+            <p style="font-size: 0.9em;">Recibe 1 mensaje semanal sobre la energía de tu alma gemela.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">1. PAGO SEMANAL (5.00€)</a>
+            <a href="https://wa.me/34666636723?text=Hola%20Hera%2C%20me%20he%20suscrito%20al%20mensaje%20semanal%20de%20mi%20alma%20gemela.%20Adjunto%20comprobante." target="_blank" class="action-link whatsapp">2. CONFIRMAR SUSCRIPCIÓN WHATSAPP</a>
+        </div>
+
+
+        <p class="category-title">LECTURAS Y ASESORÍAS</p>
+        <div class="service-box">
+            <h3>Mensaje Angélico Diario <span class="price">0.99€</span></h3>
+            <p style="font-size: 0.9em;">Un mensaje angelical personalizado y directo a tu situación actual.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 0.99€</a>
+        </div>
+        <div class="service-box">
+            <h3>Lectura Tarot: Arcanos Mayores <span class="price">3.00€</span></h3>
+            <p style="font-size: 0.9em;">Lectura de 3 cartas enfocada exclusivamente en la energía y guía de los Arcanos Mayores.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 3.00€</a>
+        </div>
+        <div class="service-box">
+            <h3>Lectura de 3 Cartas <span class="price">5€</span></h3>
+            <p style="font-size: 0.9em;">Lectura rápida de 3 cartas de tarot. Enfoque en una pregunta específica.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 5€</a>
+        </div>
+        <div class="service-box">
+            <h3>Retrato de Alma Gemela <span class="price">50€</span></h3>
+            <p style="font-size: 0.9em;">Retrato de tu alma gemela. Incluye guía de conexión.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 50€</a>
+        </div>
+        <div class="service-box">
+            <h3>Lectura Personal y Directa <span class="price">50€</span></h3>
+            <p style="font-size: 0.9em;">Lectura profunda personal y directa contigo (online).</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 50€</a>
+        </div>
+        <div class="service-box">
+            <h3>Tarot Semanal <span class="price">15€</span></h3>
+            <p style="font-size: 0.9em;">Lectura de tarot semanal para planificar tu energía.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 15€</a>
+        </div>
+        <div class="service-box">
+            <h3>Horóscopo Diario (Mensual) <span class="price">1.50€/mes</span></h3>
+            <p style="font-size: 0.9em;">Suscripción mensual para tu horóscopo diario.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 1.50€</a>
+        </div>
+        <div class="service-box">
+            <h3>Carta Tarot Diario (Mensual) <span class="price">22€/mes</span></h3>
+            <p style="font-size: 0.9em;">Suscripción mensual para tu carta tarot diaria.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 22€</a>
+        </div>
+
+
+        <p class="category-title">RITUALES</p>
+        <div class="service-box">
+            <h3>Ritual de Limpieza Espiritual <span class="price">25€</span></h3>
+            <p style="font-size: 0.9em;">Ritual profesional para limpiar energías negativas.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 25€</a>
+        </div>
+        <div class="service-box">
+            <h3>Ritual de Amor <span class="price">35€</span></h3>
+            <p style="font-size: 0.9em;">Ritual para atraer el amor a tu vida.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 35€</a>
+        </div>
+        <div class="service-box">
+            <h3>Ritual de Amarre Amoroso <span class="price">60€</span></h3>
+            <p style="font-size: 0.9em;">Ritual de amarre amoroso.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 60€</a>
+        </div>
+        <div class="service-box">
+            <h3>Ritual Desespero <span class="price">80€</span></h3>
+            <p style="font-size: 0.9em;">Ritual para causar desespero.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 80€</a>
+        </div>
+        <div class="service-box">
+            <h3>Ritual de Economía <span class="price">70€</span></h3>
+            <p style="font-size: 0.9em;">Ritual para mejorar la economía y atraer abundancia.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 70€</a>
+        </div>
+        <div class="service-box">
+            <h3>Ritual de Salud <span class="price">90€</span></h3>
+            <p style="font-size: 0.9em;">Ritual para mejorar la salud.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 90€</a>
+        </div>
+        <div class="service-box">
+            <h3>Ritual Amansamiento <span class="price">120€</span></h3>
+            <p style="font-size: 0.9em;">Ritual de amansamiento.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 120€</a>
+        </div>
+        <div class="service-box">
+            <h3>Ritual de Separación <span class="price">150€</span></h3>
+            <p style="font-size: 0.9em;">Ritual para causar una separación.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 150€</a>
+        </div>
+        <div class="service-box">
+            <h3>Ritual Santa Muerte <span class="price">150€</span></h3>
+            <p style="font-size: 0.9em;">Ritual con Santa Muerte.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 150€</a>
+        </div>
+        <div class="service-box">
+            <h3>Muñeco Manipulación <span class="price">170€</span></h3>
+            <p style="font-size: 0.9em;">Ritual con muñeco de manipulación.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 170€</a>
+        </div>
+        
+        <p class="category-title">TALLERES Y CURSOS</p>
+        <div class="service-box">
+            <h3>Taller Almas Llama Gemelas <span class="price">60€</span></h3>
+            <p style="font-size: 0.9em;">Taller sobre almas llama gemelas.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 60€</a>
+        </div>
+        <div class="service-box">
+            <h3>Taller Tarot 111 <span class="price">111€</span></h3>
+            <p style="font-size: 0.9em;">Taller completo de tarot 111.</p>
+            <a href="https://www.paypal.com/paypalme/heramancias" target="_blank" class="action-link paypal">PAGAR 111€</a>
+        </div>
+    </div>
+
+
+    <div id="contacto" class="content">
+        <h2>📅 Confirma tu Pago y Reserva</h2>
+        
+        <div class="service-box" style="border-color: #25d366;">
+            <h3>ENVIAR COMPROBANTE DE PAGO</h3>
+            <p>**Paso CLAVE:** Una vez realizado el pago en PayPal, haz clic aquí para enviar el comprobante y solicitar tu servicio inmediatamente.</p>
+            <a href="https://wa.me/34666636723?text=Hola%20Hera%2C%20acabo%20de%20realizar%20un%20pago%20en%20la%20app%20Guardiana%20y%20quiero%20mi%20servicio." target="_blank" class="action-link whatsapp">
+                <span style="font-size: 1.2em;">✅</span> WHATSAPP: CONFIRMAR COMPROBANTE
+            </a>
+        </div>
+        
+        <div class="service-box" style="border-color: #ffcc00;">
+            <h3>ACCESO DIRECTO (RESERVAS)</h3>
+            <p>Para Lecturas Personales (50€) o sesiones profundas, escríbeme directamente para agendar la hora.</p>
+            <a href="https://wa.me/34666636723?text=Hola%20Hera%2C%20quiero%20agendar%20una%20lectura%20personal%20profunda." target="_blank" class="action-link whatsapp">
+                <span style="font-size: 1.2em;">📅</span> AGENDAR CITA POR WHATSAPP
+            </a>
+        </div>
+
+        <p style="margin-top: 30px; font-size: 0.9em; color: #ccc;">**Datos de Pago:** PayPal a **heramancias@gmail.com**</p>
+    </div>
+
+    <div class="floating-chat-bubble" onclick="toggleChatPopup()">
+        <img src="mistic_chat_icon.png" alt="Icono Místico"> 
+    </div>
+
+    <div class="chat-popup" id="chatPopup">
+        <p>¡Hola! ¿Necesitas ayuda o una lectura rápida?</p>
+        <a href="https://wa.me/34666636723?text=Hola%20Guardiana%2C%20tengo%20una%20pregunta..." target="_blank" class="action-link whatsapp">
+            CHATEA CONMIGO
+        </a>
+    </div>
+
+    <script>
+        function mostrarSeccion(seccionId) {
+            const contenidos = document.querySelectorAll('.content');
+            contenidos.forEach(c => c.classList.remove('active'));
+            document.getElementById(seccionId).classList.add('active');
+
+            const items = document.querySelectorAll('.navbar-item');
+            items.forEach(item => item.classList.remove('active'));
+            document.querySelector(`[onclick="mostrarSeccion('${seccionId}')"]`).classList.add('active');
+        }
+        window.onload = function() {
+            mostrarSeccion('inicio');
+        };
+
+        // Script para la burbuja de chat
+        function toggleChatPopup() {
+            const popup = document.getElementById('chatPopup');
+            if (popup.style.display === 'block') {
+                popup.style.display = 'none';
+            } else {
+                popup.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
